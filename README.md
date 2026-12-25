@@ -1,22 +1,33 @@
-# Nikon Flow 功能包（合规公开版） / Nikon Flow Feature Packs
+# Nikon Flow 功能包 / Nikon Flow Feature Packs
 
-本仓库用于发布经官方 RSA 签名校验、**不含受版权限制资源（无 `.NP3` 云创原件、无 Nikon 商业 SDK、无原厂固件 `.bin`）** 的 **Nikon Flow Android 端 `.nflowpack` 功能包**。
+本仓库用于发布适用于 **Nikon Flow Android 端** 的已签名 `.nflowpack` 功能包（**非商用开源生态配套，不含 Nikon 官方商业 SDK、原厂固件 `Z_30_0120.bin` 或任何私钥**）。
 
-> **⚠️ 版权合规说明**  
-> 本公开仓库仅发布合规可再分发的纯净功能包；包含 `.NP3` 滤镜原件或私有资源的自用包不在本仓库公开发布。
+---
+
+## 原作者与上游开源致谢（重要声明）
+
+**`wl_builder`（WL 构建器功能包）是对开源项目 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)（维护者与贡献者：`RealCaCl2` / Wonder Lantern Z30 contributors）的移动端构建器移植与封装成果，并非本仓库原创核心构建算法。**
+
+- **上游原仓库**：[https://github.com/WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30)
+- **原版许可证遵循**：
+  - 上游原创代码与文档：**MIT License**（`Copyright (c) 2026 Wonder Lantern Z30 contributors`）；
+  - 白盒色彩引擎相关文件（`whitebox_fc.py`、`nonfc_ops.py`、`whitebox_compiler.py` 等）：**MIT Non-Commercial（MIT-NC，仅限非商用）**；
+  - 部分功能模块（声音 / 菜单 / LUT 等）：**Wonder Lantern Community License**（详见上游仓库 `THIRD_PARTY_NOTICES.md` 与 `licenses/`）；
+  - 第三方软件及尼康官方固件/资源不因上述许可证获得再许可；本功能包**仅用于个人学习与非商用用途**。
+
+---
 
 ## 已发布功能包
 
-| 功能包 | 版本 | 体积 | 用途 | 校验值 |
+| 功能包 | 版本 | 体积 | 说明 | 校验值 |
 | --- | --- | --- | --- | --- |
-| **`NikonFlow-watermark-v1.1.0.nflowpack`** | `v1.1.0` | `17.73 MB` | **水印功能包**：相机品牌矢量徽标（SVG）、水印模板与授权字体（含 12 份字体许可证文件，`0` 个 `.NP3`） | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
+| **`NikonFlow-wl_builder-v1.2.3.nflowpack`** | `v1.2.3` | `25.80 MB` | **WL 构建器功能包**（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) 移植，**非商用**）：内置嵌入式 Python 3.12、`libwlpybridge.so`、`libkeystone.so`、`numpy` + OpenBLAS、注入器与上游 `cloud_np3` / `builtin_luts.zip` 资产。**不含 `Z_30_0120.bin` 原厂固件。** | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
+| **`NikonFlow-watermark-v1.1.0.nflowpack`** | `v1.1.0` | `17.73 MB` | **水印功能包**：相机品牌矢量徽标（SVG）、水印模板与授权字体（含 12 份字体许可证文件，`0` 个 `.NP3`）。 | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
 
-## 待签发纯净版（占位说明）
-
-- **`wl_builder`（WL 构建器纯净版）**：待剔除 `wl_assets/cloud_np3/`（16 套 `.NP3`）与 `builtin_luts.zip` 后使用发布私钥重新签发上线。
-- **`filters`（滤镜纯净版）**：待剔除 `162` 套 `.NP3` 云创原件、仅保留 CC0 / 开源 LUT 与色彩桥说明后重新签发上线。
+> 注：需配合 **Nikon Flow Android 端 `v5.3.71`（`versionCode >= 668`）及以上**使用 `wl_builder`；`NikonFlow-filters-v2.3.0.nflowpack` 因含 162 套独立 `.NP3` 云创文件，未在本公开仓库发布。
 
 ## 安装方法
 
 1. 从右侧 **Releases**（或 [Nikon Flow 下载中心](https://linxibuyanwu-droid.github.io/)）下载对应 `.nflowpack` 文件到手机；
-2. 打开 **Nikon Flow → 设置 → 功能包管理**，点击 **「加载下载好的功能包（可多选）」** 选择导入即可。
+2. 打开 **Nikon Flow → 设置 → 功能包管理**，点击 **「加载下载好的功能包（可多选）」** 选择导入即可；
+3. 使用 `wl_builder` 构建 `WL.PATCH` 时，请自行准备尼康官方原厂 **`Z_30_0120.bin`** 并在 App 内首次选择记忆路径。
