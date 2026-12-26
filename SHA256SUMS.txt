@@ -1,2 +1,2 @@
 f8ad325db5d80c23a28a121300ff95e7f482692247ddfa44084592c3f1121433  NikonFlow-wl_builder-v1.2.8.nflowpack
-d65b5ddb844b86b8f96fcbc40a49e87dc22c7a52b848931a35a16bf212eaf98d  NikonFlow-watermark-v1.1.0.nflowpack
+6b69d1aa7299098c8bb5ef3f8396bf87d3a9d78313211e1f77c34b7762ca6d63  NikonFlow-watermark-v1.2.0.nflowpack
