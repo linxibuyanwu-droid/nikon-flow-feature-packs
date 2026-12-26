@@ -21,10 +21,10 @@
 
 | 功能包 | 版本 | 体积 | 说明 | 校验值 |
 | --- | --- | --- | --- | --- |
-| **`NikonFlow-wl_builder-v1.2.5.nflowpack`** | `v1.2.5` | `25.81 MB` | **WL 构建器功能包**（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) 移植，**非商用**）：内置嵌入式 Python 3.12、`libwlpybridge.so`（移除 `CDLL` 自加载、支持 `wl-cancel.flag` 取消与 `stderr` 诊断捕获）、`libkeystone.so`、`numpy` + OpenBLAS、注入器与上游 `cloud_np3` / `builtin_luts.zip` 资产。**不含 `Z_30_0120.bin` 原厂固件。** | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
+| **`NikonFlow-wl_builder-v1.2.8.nflowpack`** | `v1.2.8` | `26.6 MB` | **WL 构建器功能包**（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) 移植，**非商用**）：内置嵌入式 Python 3.12（`libpython3.12.so` 修复 `DT_SONAME`）、`libwlpybridge.so`（支持 `PyEval_SaveThread` 与 `RTLD_NOLOAD` 检查）、`dynload` 43/43 与 `numpy` 19/19 `RUNPATH` 修复、`libkeystone.so`、注入器与上游 `cloud_np3` / `builtin_luts.zip` 资产。**不含 `Z_30_0120.bin` 原厂固件。** | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
 | **`NikonFlow-watermark-v1.1.0.nflowpack`** | `v1.1.0` | `17.73 MB` | **水印功能包**：相机品牌矢量徽标（SVG）、水印模板与授权字体（含 12 份字体许可证文件，`0` 个 `.NP3`）。 | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
 
-> 注：`wl_builder v1.2.5` 推荐配合 **Nikon Flow Android 端 `v5.3.83`（`versionCode = 680`）及以上**使用（最低要求 `v5.3.71 / versionCode >= 668`）；历史版本 `wl-builder-v1.2.3` 保留在 Releases 中。`NikonFlow-filters-v2.3.0.nflowpack` 因含 162 套独立 `.NP3` 云创文件，未在本公开仓库发布。
+> 注：`wl_builder v1.2.8` 推荐配合 **Nikon Flow Android 端 `v5.3.85`（`versionCode = 682`）及以上**使用；历史版本 `wl-builder-v1.2.5` / `wl-builder-v1.2.3` 保留在 Releases 中。`NikonFlow-filters-v2.3.0.nflowpack` 因含 162 套独立 `.NP3` 云创文件，未在本公开仓库发布。
 
 ## 安装方法
 
