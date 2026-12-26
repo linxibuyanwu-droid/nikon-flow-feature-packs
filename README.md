@@ -21,13 +21,13 @@
 
 | 功能包 | 版本 | 体积 | 说明 | 校验值 |
 | --- | --- | --- | --- | --- |
-| **`NikonFlow-wl_builder-v1.2.9.nflowpack`** | `v1.2.9` | `26.61 MB` | **WL 构建器功能包**（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) 移植，**非商用**）：升级 `wl_runner.py` 复用单一 Keystone ARM 引擎（修复二次构建崩溃）、逐汇编响应取消、实时汇报 `[1/2]`/`[2/2]` 构建进度并持久化 `WL_ASM_CACHE`（同版本二次构建大幅提速）；内置嵌入式 Python 3.12（`DT_SONAME`、`PyEval_SaveThread`、`dynload` 43/43 与 `numpy` 19/19 `RUNPATH` 修复）、`libkeystone.so`、注入器与上游 `cloud_np3` / `builtin_luts.zip` 资产。**不含 `Z_30_0120.bin` 原厂固件。** | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
-| **`NikonFlow-watermark-v1.2.0.nflowpack`** | `v1.2.0` | `19.55 MB` | **水印功能包**：**135 款**已校验 EXIF 全字符字体（剔除 `Adobe Blank` 等 3 款不可用字体，新增 `Cinzel`、`Cormorant Garamond`、`DM Sans`、`Inter`、`JetBrains Mono`、`Montserrat`、`Oswald`、`Playfair Display`、`Poppins`、`Space Mono`、`Great Vibes`、`Dancing Script` 12 款 SIL OFL 字体及官方 `OFL.txt`）、**16 个** Tabler MIT 相机/取景 SVG 图标、**564/564 唯一模板**（压缩省 `381.8 KB`，修复 `size=0.004` 越界与 16 组重复），`0` 个 `.NP3` / `0` 个 `.bin`。 | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
+| **`NikonFlow-wl_builder-v1.2.10.nflowpack`** | `v1.2.10` | `26.61 MB` | **WL 构建器功能包**（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) 移植，**非商用**）：回退 `v1.2.9` `shared_ks` 单例复用、重编 16KB 对齐 **8 MB 栈独立 `pthread` `libwlpybridge.so`**、逐汇编记录 `last-breadcrumb.txt`、将 `WL_ASM_CACHE` 迁至非易失 `wl-builder-py/asm_cache/` 并容错加载、补回 `signatureAlgorithm`；内置嵌入式 Python 3.12（`DT_SONAME`、`PyEval_SaveThread`、`dynload` 43/43 与 `numpy` 19/19 `RUNPATH` 修复）、`libkeystone.so`、注入器与上游 `cloud_np3` / `builtin_luts.zip` 资产。**不含 `Z_30_0120.bin` 原厂固件。** | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
+| **`NikonFlow-watermark-v1.2.0.nflowpack`** | `v1.2.0` | `19.55 MB` | **水印功能包**：**135 款**已校验 EXIF 全字符字体（剔除 `Adobe Blank` 等 3 款不可用字体，新增 12 款 SIL OFL 字体及官方 `OFL.txt`）、**16 个** Tabler MIT 相机/取景 SVG 图标、**564/564 唯一模板**（压缩省 `381.8 KB`，修复 `size=0.004` 越界与 16 组重复），`0` 个 `.NP3` / `0` 个 `.bin`。 | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
 
-> 注：`wl_builder v1.2.9` 推荐配合 **Nikon Flow Android 端 `v5.3.86`（`versionCode = 683`）及以上**使用；`watermark v1.2.0` 兼容 **`versionCode >= 229`** 全版本；历史版本（`wl-builder-v1.2.8`、`wl-builder-v1.2.5`、`wl-builder-v1.2.3`、`watermark-v1.1.0`）保留在 Releases 中。`NikonFlow-filters-v2.3.0.nflowpack` 因含 162 套独立 `.NP3` 云创文件，未在本公开仓库发布。
+> 注：`wl_builder v1.2.10` 推荐配合 **Nikon Flow Android 端 `v5.3.87`（`versionCode = 684`）及以上**使用；`watermark v1.2.0` 兼容 **`versionCode >= 229`** 全版本；历史版本（`wl-builder-v1.2.9`、`wl-builder-v1.2.8`、`wl-builder-v1.2.5`、`wl-builder-v1.2.3`、`watermark-v1.1.0`）保留在 Releases 中。`NikonFlow-filters-v2.3.0.nflowpack` 因含 162 套独立 `.NP3` 云创文件，未在本公开仓库发布。
 
 ## 安装方法
 
-1. **App 内直拉（推荐）**：打开 **Nikon Flow（`v5.3.85` 及以上）→ 设置 → 功能包管理 → 从仓库检查并拉取最新功能包**，一键校验并导入；
+1. **App 内直拉（推荐）**：打开 **Nikon Flow（`v5.3.87` 及以上）→ 设置**，在顶部「相机扩展资源」卡片直接点 **「从仓库拉取构建器（最新版）」**，或在「功能包管理」中一键校验导入；
 2. **手动导入**：从右侧 **Releases**（或 [Nikon Flow 下载中心](https://linxibuyanwu-droid.github.io/)）下载对应 `.nflowpack` 文件到手机，在 **设置 → 功能包管理 → 加载下载好的功能包（可多选）** 选择导入；
 3. 替换升级 `wl_builder` 后请彻底关闭并重启 App；构建 `WL.PATCH` 时，请自行准备尼康官方原厂 **`Z_30_0120.bin`** 并在 App 内首次选择记忆路径。
