@@ -15,6 +15,16 @@
   - 部分功能模块（声音 / 菜单 / LUT 等）：**Wonder Lantern Community License**（详见上游仓库 `THIRD_PARTY_NOTICES.md` 与 `licenses/`）；
   - 第三方软件及尼康官方固件/资源不因上述许可证获得再许可；本功能包**仅用于个人学习与非商用用途**。
 
+## 致谢上游项目
+
+除上述核心构建器来源外，各功能包亦感谢以下开源项目与创作者：
+
+- [WonderLantern/WonderLantern-z6](https://github.com/WonderLantern/WonderLantern-z6) & [WonderLantern/wonder-lantern-z5](https://github.com/WonderLantern/wonder-lantern-z5)（`.YF4` 格式契约与实况协议参考）
+- [Miku-Z/z30-direct-isp-tool](https://github.com/Miku-Z/z30-direct-isp-tool)（EXPEED 6 Direct-ISP 转换引擎与离线白盒引擎；MIT-NC）
+- [keystone-engine/keystone](https://github.com/keystone-engine/keystone)（GPL-2.0，端上 `WL.PATCH` 汇编器）
+- [copicseal/copicseal](https://github.com/copicseal/copicseal)（Apache-2.0）、[printlin/OnlineImageWatermark](https://github.com/printlin/OnlineImageWatermark)（MIT）、[tabler/tabler-icons](https://github.com/tabler/tabler-icons)（MIT）（水印模板与矢量图标；调研参考：[Markus1394/Prism](https://github.com/Markus1394/Prism)、[karas17/ComfyUI-Camera-Watermark](https://github.com/karas17/ComfyUI-Camera-Watermark)）
+- [OpenShot/openshot-qt](https://github.com/OpenShot/openshot-qt/tree/develop/src/colors)（freshLUTs，CC0）、[t0saki/lumix-original-looks](https://github.com/t0saki/lumix-original-looks)（MIT）
+
 ---
 
 ## 非营利用途、色彩偏差与下架联系
