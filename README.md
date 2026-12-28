@@ -32,9 +32,9 @@ Nikon Flow 功能包用于非营利的摄影学习和交流。第三方配方、
 | 功能包 | 版本 | 体积 | 说明 | 校验值 |
 | --- | --- | --- | --- | --- |
 | **`NikonFlow-watermark-v1.4.0.nflowpack`** | `v1.4.0` | `19.55 MB`（`20,504,614 B`） | **水印功能包（需 `v5.3.91` / `versionCode 688` 及以上）**：完整保留 `watermark-v1.3.0` 全部 **564 项**模板，新增 **44 项**模板（**24 节气 + 20 节日**，支持按拍摄月份推荐候选）、原创装饰 `watermark_vectors/tabler/season-sprig.svg` 与 `SEASONS.txt`；共 `167` 项签名条目，`0` 个 `.NP3` / `0` 个 `.bin`。旧版 APK 请继续使用 `watermark-v1.3.0`。 | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
-| **`NikonFlow-wl_builder-v1.2.10.nflowpack`** | `v1.2.10` | `26.61 MB`（`27,899,440 B`） | **WL 构建器功能包**（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) 移植，**非商用**）：回退 `v1.2.9` `shared_ks` 单例复用、重编 16KB 对齐 **8 MB 栈独立 `pthread` `libwlpybridge.so`**、逐汇编记录 `last-breadcrumb.txt`、将 `WL_ASM_CACHE` 迁至非易失 `wl-builder-py/asm_cache/` 并容错加载、补回 `signatureAlgorithm`；内置嵌入式 Python 3.12（`DT_SONAME`、`PyEval_SaveThread`、`dynload` 43/43 与 `numpy` 19/19 `RUNPATH` 修复）、`libkeystone.so`、注入器与上游 `cloud_np3` / `builtin_luts.zip` 资产。**不含 `Z_30_0120.bin` 原厂固件。** | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
+| **`NikonFlow-wl_builder-v1.2.11.nflowpack`** | `v1.2.11` | `26.37 MB`（`27,647,009 B`） | **WL 构建器功能包**（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) 移植，**非商用**）：回退 `v1.2.9` `shared_ks` 单例复用、重编 16KB 对齐 **8 MB 栈独立 `pthread` `libwlpybridge.so`**、逐汇编记录 `last-breadcrumb.txt`、将 `WL_ASM_CACHE` 迁至非易失 `wl-builder-py/asm_cache/` 并容错加载、补回 `signatureAlgorithm`；**已同步 `0x9FA9 DeleteLvp`（`flags=7` / `NFLOWLVPDEL1`）实况白名单删除补丁并升级 `wl_runner.py` / `wl_patch_inject_runner.py` 检测标记**，清理 10 个无效 `.pyc`；内置嵌入式 Python 3.12、`libkeystone.so`、注入器与上游 `cloud_np3` / `builtin_luts.zip` 资产。**不含 `Z_30_0120.bin` 原厂固件。** | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
 
-> 注：历史版本（`watermark-v1.3.0`、`watermark-v1.2.0`、`watermark-v1.1.0`、`wl-builder-v1.2.9`、`wl-builder-v1.2.8`、`wl-builder-v1.2.5`、`wl-builder-v1.2.3`）保留在 Releases 中。升级 `wl_builder` 后请彻底关闭并重启 App 以加载新版原生 `.so`；构建 `WL.PATCH` 时请自行准备尼康官方原厂 **`Z_30_0120.bin`**。
+> 注：历史版本（`watermark-v1.3.0`、`watermark-v1.2.0`、`watermark-v1.1.0`、`wl-builder-v1.2.10`、`wl-builder-v1.2.9`、`wl-builder-v1.2.8`、`wl-builder-v1.2.5`、`wl-builder-v1.2.3`）保留在 Releases 中。升级 `wl_builder` 后请彻底关闭并重启 App 以加载新版原生 `.so`；构建 `WL.PATCH` 时请自行准备尼康官方原厂 **`Z_30_0120.bin`**。
 
 ## 安装方法
 
