@@ -33,7 +33,7 @@ Nikon Flow 功能包用于非营利的摄影学习和交流。第三方配方、
 
 - **滤镜**：项目对部分色彩配方进行采样和拟合制作 `33³` 查找表。受插值、输入色彩空间、曝光和白平衡影响，转换结果与相机直出或桌面显影可能存在色差，请保留原片。独立云创 `.NP3` 滤镜合集包未在本公开仓库分发。
 - **水印**：节日、节气图案与文字模板由项目制作。字体、图标及其他第三方素材请查阅对应版本随附的许可文件。
-- **人像素材**：本仓库不公开分发原始网络真人照片；当前公开发布的 `portrait-v3.0.1-ai` 为经两轮清洗与压缩的 **AI 重绘构图姿势参考包**（非商用摄影学习与参考，含 MediaPipe / PP-HumanSeg / ONNX Runtime 许可证原文）。用户亦可在 App「辅助构图」中自行导入个人本地图片。
+- **人像素材**：本仓库不公开分发原始网络真人照片；当前公开发布的 `portrait-v3.0.2-ai` 为经两轮全量目视重标定与清洗压缩的 **AI 重绘构图姿势参考包**（非商用摄影学习与参考，含 MediaPipe / PP-HumanSeg / ONNX Runtime 许可证原文）。用户亦可在 App「辅助构图」中自行导入个人本地图片。
 
 如发现侵权、署名遗漏或需要下架，请通过 [GitHub Issues 联系维护者](https://github.com/linxibuyanwu-droid/nikon-flow-feature-packs/issues/new)，注明功能包、版本、条目、原作链接及希望处理的方式。维护者将核查并视情况更正、替换或下架。请勿在公开留言中上传身份证件、合同或私人照片。
 
@@ -43,9 +43,9 @@ Nikon Flow 功能包用于非营利的摄影学习和交流。第三方配方、
 | --- | --- | --- | --- | --- |
 | **`NikonFlow-watermark-v1.4.0.nflowpack`** | `v1.4.0` | `19.55 MB`（`20,504,614 B`） | **水印功能包（需 `v5.3.91` / `versionCode 688` 及以上）**：完整保留 `watermark-v1.3.0` 全部 **564 项**模板，新增 **44 项**模板（**24 节气 + 20 节日**，支持按拍摄月份推荐候选）、原创装饰 `watermark_vectors/tabler/season-sprig.svg` 与 `SEASONS.txt`；共 `167` 项签名条目，`0` 个 `.NP3` / `0` 个 `.bin`。旧版 APK 请继续使用 `watermark-v1.3.0`。 | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
 | **`NikonFlow-wl_builder-v1.2.11.nflowpack`** | `v1.2.11` | `26.37 MB`（`27,647,009 B`） | **WL 构建器功能包**（基于 [WonderLantern/wonder-lantern-z30](https://github.com/WonderLantern/wonder-lantern-z30) 移植，**非商用**）：回退 `v1.2.9` `shared_ks` 单例复用、重编 16KB 对齐 **8 MB 栈独立 `pthread` `libwlpybridge.so`**、逐汇编记录 `last-breadcrumb.txt`、将 `WL_ASM_CACHE` 迁至非易失 `wl-builder-py/asm_cache/` 并容错加载、补回 `signatureAlgorithm`；**已同步 `0x9FA9 DeleteLvp`（`flags=7` / `NFLOWLVPDEL1`）实况白名单删除补丁并升级 `wl_runner.py` / `wl_patch_inject_runner.py` 检测标记**，清理 10 个无效 `.pyc`；内置嵌入式 Python 3.12、`libkeystone.so`、注入器与上游 `cloud_np3` / `builtin_luts.zip` 资产。**不含 `Z_30_0120.bin` 原厂固件。** | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
-| **`NikonFlow-portrait-v3.0.1-ai.nflowpack`** | `v3.0.1-ai` | `124.14 MiB`（`130,173,836 B`） | **人像指导包（AI 重绘精简版，需 `minAppVersionCode = 249` 及以上）**：共 **3,453 项** `V4.5` AI 重绘姿势（`solo 2,820 / duo 439 / trio 90 / group 104`，有效轮廓 `3,430 / 3,453`）；经两轮质检剔除 `228` 项瑕疵与漏切拼图，单代重编码 WebP（长边 `≤ 720 px`, `q=65`），移除冗余 `poses/json/` 与独立 `thumbs/`（复用参考图，`manifest.json = 0.565 MiB` 直接兼容 `v5.3.98` `1 MiB` 上限）；不含原始真人照片。 | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
+| **`NikonFlow-portrait-v3.0.2-ai.nflowpack`** | `v3.0.2-ai` | `120.17 MiB`（`126,003,201 B`） | **人像指导包（两轮重标定洁净版，需 `minAppVersionCode = 249` 及以上）**：共 **3,276 项** `V4.5` AI 重绘姿势（`solo 2,799 / duo 343 / trio 49 / group 85`，有效轮廓 `3,254 / 3,276`）；经两轮全量目视重标纠错人数/场景（`29` 类场景、`5` 类季节、`environment/weather/lighting/cameraAngle/gazeDirection/keywords` 与可读 `title`），并剔除 `177` 张硬废图与大面积 AI 乱码浮层文字图；`manifest.json = 0.536 MiB` 直接兼容 `v5.3.98` `1 MiB` 上限，不含原始真人照片。 | 见 [SHA256SUMS.txt](SHA256SUMS.txt) |
 
-> 注：历史版本（`watermark-v1.3.0`、`watermark-v1.2.0`、`watermark-v1.1.0`、`wl-builder-v1.2.10`、`wl-builder-v1.2.9`、`wl-builder-v1.2.8`、`wl-builder-v1.2.5`、`wl-builder-v1.2.3`）保留在 Releases 中。升级 `wl_builder` 后请彻底关闭并重启 App 以加载新版原生 `.so`；构建 `WL.PATCH` 时请自行准备尼康官方原厂 **`Z_30_0120.bin`**。
+> 注：历史版本（`portrait-v3.0.1-ai`、`watermark-v1.3.0`、`watermark-v1.2.0`、`watermark-v1.1.0`、`wl-builder-v1.2.10`、`wl-builder-v1.2.9`、`wl-builder-v1.2.8`、`wl-builder-v1.2.5`、`wl-builder-v1.2.3`）保留在 Releases 中。升级 `wl_builder` 后请彻底关闭并重启 App 以加载新版原生 `.so`；构建 `WL.PATCH` 时请自行准备尼康官方原厂 **`Z_30_0120.bin`**。
 
 ## 安装方法
 
